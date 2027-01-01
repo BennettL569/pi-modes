@@ -72,3 +72,7 @@ python3 -B tests/limits.py "$HOME/.pi/agent/extensions/pi-modes"
 ```
 
 修改源码后运行 `python3 -B scripts/install.py` 重新构建、备份并更新。回退用 `python3 -B scripts/uninstall.py`，再重启 Pi。脚本将运行副本移至 `~/.pi/backups/`，保留会话记录和无关配置。已启动的进程需要先完成或暂停任务。
+
+## 许可证
+
+本项目采用 [MIT](LICENSE) 许可证。构建时下载的 pi-ultracode 和 pi-persistent 也采用 MIT 许可证，版权归各自作者所有。
