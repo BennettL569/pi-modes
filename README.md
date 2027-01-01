@@ -51,10 +51,10 @@ Pi Modes 是一个面向 macOS 的 Pi 扩展，支持并行子任务、持续目
 
 本仓库包含扩展源码、构建脚本和本地测试。安装前请准备好 Pi、Node.js 与 npm、Python 3 和 Git。安装脚本读取已有的 `~/.pi/agent/settings.json` 和 `~/.pi/agent/footer.json`，后者需包含 pi-footer 的 `lines` 布局。仓库不包含模型凭据或个人配置。
 
-在已登录 GitHub CLI 的终端运行以下命令。安装脚本会先备份现有设置，随后更新扩展、启动器和页脚布局。
+在终端运行以下命令，不需要登录 GitHub。安装脚本会先备份现有设置，随后更新扩展、启动器和页脚布局。
 
 ```bash
-gh repo clone BennettL569/pi-modes
+git clone https://github.com/BennettL569/pi-modes.git
 cd pi-modes
 python3 -B scripts/install.py
 ```
