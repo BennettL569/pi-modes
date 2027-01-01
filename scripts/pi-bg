@@ -1,0 +1,34 @@
+#!/bin/bash
+# Keep the real Pi TUI running when its terminal disconnects.
+set -eu
+action=${1:-open}
+name=${2:-main}
+usage() {
+  printf '%s\n' 'Usage: pi-bg [open|start|attach] [name] [Pi options...]' '       pi-bg list' 'Detach with Ctrl-A then D. Exit Pi with /quit.'
+}
+case "$action" in
+  help|-h|--help) usage; exit 0 ;;
+  list) /usr/bin/screen -ls 2>&1 | /usr/bin/awk '/[0-9]+\.pi-modes-/{print; n++} END{if(!n)print "No Pi background sessions."}'; exit 0 ;;
+  start|attach|open) ;;
+  *) usage >&2; exit 2 ;;
+esac
+[[ "$name" =~ ^[a-zA-Z0-9_-]{1,32}$ ]] || { echo "Invalid session name" >&2; exit 2; }
+id=pi-modes-$name
+if (( $# > 0 )); then shift; fi
+if (( $# > 0 )); then shift; fi
+# Use the complete screen id to avoid prefix matches between projects.
+existing=$(/usr/bin/screen -ls 2>&1 | /usr/bin/awk -v id="$id" '$1 ~ /^[0-9]+\./ {split($1,f,".");if(f[2]==id)print $1}')
+if [[ "$existing" == *$'\n'* ]]; then echo "Multiple sessions. Inspect pi-bg list." >&2; exit 1; fi
+if [[ -n "$existing" ]]; then
+  if [[ "$action" == start || $# -gt 0 ]]; then echo "Already running. Use pi-bg attach $name" >&2; exit 1; fi
+  exec /usr/bin/screen -r "$existing"
+elif [[ "$action" == attach ]]; then
+  echo "No session named $name. Check pi-bg list." >&2; exit 1
+fi
+pi_bin=$(type -P pi)
+if [[ "$action" == start ]]; then
+  /usr/bin/screen -c /dev/null -U -dmS "$id" "$pi_bin" "$@"
+  echo "Attach with pi-bg attach $name"
+else
+  exec /usr/bin/screen -c /dev/null -U -S "$id" "$pi_bin" "$@"
+fi

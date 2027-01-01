@@ -1,0 +1,22 @@
+# Local Pi configuration, credentials and session data
+.pi/
+.env
+.env.*
+auth.json
+models.json
+settings.json
+footer.json
+sessions/
+backups/
+*.jsonl
+
+# Local builds and test output
+node_modules/
+vendor/
+build/
+dist/
+*.tgz
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
